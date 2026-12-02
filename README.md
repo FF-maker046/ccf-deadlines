@@ -72,7 +72,7 @@
 | ⏱️ **实时秒级倒计时** | 采用等宽数字 `tabular-nums` 实时刷新剩余天/时/分/秒，自动区分 **7 天内紧急截稿**（脉冲高亮）、**30 天内即将截稿**与常规倒计时。 |
 | 🌍 **本地 / AoE 双时区切换** | 顶栏一键在浏览器 **本地时间** 与学术界通行的 **AoE（UTC-12）** 之间切换；详情弹窗同步提供双时区对照，杜绝换算失误。 |
 | 🔔 **摘要截稿前置提醒** | 针对设有强制摘要注册/提交截止的顶会，在全文倒计时下方醒目展示摘要剩余时间与精确时刻，防止错过全文投稿资格。 |
-| 🔄 **4 种截稿模式全覆盖** | 原生支持固定截稿（`confirmed`）、按月/按季自动推算下一轮截稿（`periodic`）、常年滚动投稿期刊（`rolling`）与待官方公布（`tbd`）。 |
+| 🔄 **4 种截稿模式 + 每日自动同步** | 原生支持固定截稿（`confirmed`）、周期自动推算（`periodic`）、常年滚动期刊（`rolling`）与待公布（`tbd`），每日由 GitHub Actions 自动同步 [`ccfddl/ccf-deadlines`](https://github.com/ccfddl/ccf-deadlines) 最新 CFP 日期。 |
 | 🔍 **多维检索与 10 大领域筛选** | 支持按简称、英文全称、中文名、出版社、地点与领域即时搜索，支持顶会/顶刊、截稿状态、CCF 10 大领域动态计数胶囊筛选及按截稿临近/简称 A-Z 排序。 |
 | 📑 **结构化投稿指南弹窗** | 汇集投稿系统、单/双盲审稿机制、官方模板、页数限制、审稿周期、编号分步流程与避坑注意事项，并直达投稿入口与官方作者指南。 |
 | 📅 **一键导出 `.ics` 日历提醒** | 为即将截稿的顶会或周期刊物生成标准 iCalendar 日历文件，自动内置 **提前 7 天** 与 **提前 1 天** 双闹钟提醒。 |
@@ -119,6 +119,7 @@ npm run dev
 | 命令 | 说明 |
 | :--- | :--- |
 | `npm run dev` | 启动 Vite 本地开发热更新服务 |
+| `npm run sync:data` | 从 `ccfddl/ccf-deadlines` 拉取并幂等同步 47 个 CCF-A 会议最新截稿日期 |
 | `npm run validate:data` | 校验 `src/data/venues.json` 字段完整性、HTTPS 链接与 10 大类覆盖 |
 | `npm run typecheck` | 执行 TypeScript 严格模式类型检查（`tsc --noEmit`） |
 | `npm run build` | 先执行严格类型检查，再构建生产静态产物至 `dist/` |
@@ -135,10 +136,12 @@ npm run dev
 .
 ├── .github/
 │   └── workflows/
-│       └── deploy.yml          # GitHub Pages 自动校验、构建与部署工作流
+│       ├── deploy.yml          # GitHub Pages 自动校验、构建与部署工作流
+│       └── sync-deadlines.yml  # 每日定时同步 ccfddl 会议截稿并联动部署工作流
 ├── docs/
 │   └── images/                 # README 定制头图与多场景高清界面预览图
 ├── scripts/
+│   ├── sync-deadlines.mjs      # 从 ccfddl/ccf-deadlines 幂等同步最新截稿日期脚本
 │   └── validate-data.mjs       # venues.json 结构完整性与 10 大领域覆盖校验脚本
 ├── src/
 │   ├── components/
@@ -151,6 +154,7 @@ npm run dev
 │   │   └── VenueCard.tsx       # 顶刊/顶会信息、速览与操作卡片
 │   ├── data/
 │   │   ├── categories.ts       # CCF 10 大领域元数据与标签配色
+│   │   ├── sync-meta.json      # 最近一次 ccfddl 自动同步元数据（时间与命中统计）
 │   │   ├── venues.json         # CCF-A 期刊与会议核心数据源（79 条）
 │   │   └── venues.ts           # 类型化数据导出入口
 │   ├── types/
@@ -212,7 +216,10 @@ npm run dev
 
 ## 🌐 GitHub Pages 自动部署
 
-仓库已内置 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) 工作流，每次推送至 `main` 分支或在 Actions 页面手动触发 `workflow_dispatch`，将自动串联执行 **数据校验 → 严格类型检查 → 注入 `VITE_BASE_PATH` 构建 → 发布 GitHub Pages**。
+仓库内置两套协同工作流：
+
+- **[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)**：每次推送至 `main`、手动触发或被同步流调用时，自动执行 **数据校验 → 严格类型检查 → 注入 `VITE_BASE_PATH` 构建 → 发布 GitHub Pages**。
+- **[`.github/workflows/sync-deadlines.yml`](.github/workflows/sync-deadlines.yml)**：每天 UTC 00:00（北京时间 **08:00**）定时运行 `npm run sync:data`，自动拉取 [`ccfddl/ccf-deadlines`](https://github.com/ccfddl/ccf-deadlines) 最新 CCF-A 会议截稿日期；仅当数据存在实际变化时自动提交推送并联动触发 `deploy.yml` 重新部署线上站点（亦可在 Actions 页手动触发）。
 
 首次启用步骤：
 1. 打开 GitHub 仓库页面，进入 **Settings → Pages → Build and deployment**。
