@@ -1,4 +1,4 @@
-import { ArrowUpDown, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowUpDown, ChevronDown, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
 import { CCF_CATEGORIES } from '../data/categories';
 import type { CcfCategory, VenueType } from '../types/venue';
 import type { ResolvedDeadlineStatus } from '../utils/deadline';
@@ -75,11 +75,11 @@ export default function FilterBar({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           <div
             role="group"
             aria-label="按类型筛选"
-            className="inline-flex items-center rounded-xl border border-slate-200/90 bg-slate-100/80 p-0.5 dark:border-slate-800 dark:bg-slate-950/80"
+            className="grid w-full grid-cols-3 items-center rounded-xl border border-slate-200/90 bg-slate-100/80 p-0.5 sm:inline-flex sm:w-auto dark:border-slate-800 dark:bg-slate-950/80"
           >
             {TYPE_OPTIONS.map((option) => {
               const active = venueType === option.value;
@@ -89,7 +89,7 @@ export default function FilterBar({
                   type="button"
                   onClick={() => onVenueTypeChange(option.value)}
                   aria-pressed={active}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                  className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-center text-xs font-medium transition-colors ${
                     active
                       ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-800 dark:text-slate-50'
                       : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
@@ -101,33 +101,49 @@ export default function FilterBar({
             })}
           </div>
 
-          <div className="relative inline-flex min-w-0 flex-1 items-center sm:flex-initial">
-            <SlidersHorizontal className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-slate-400 dark:text-slate-500" />
-            <select
-              aria-label="按截稿状态筛选"
-              value={statusFilter}
-              onChange={(e) => onStatusFilterChange(e.target.value as 'all' | ResolvedDeadlineStatus)}
-              className="w-full appearance-none rounded-xl border border-slate-200/90 bg-white py-2 pr-7 pl-8 text-xs font-medium text-slate-700 transition-colors hover:border-slate-300 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 focus:outline-none sm:w-auto dark:border-slate-800 dark:bg-slate-950/80 dark:text-slate-200 dark:hover:border-slate-700"
-            >
-              <option value="all">全部状态</option>
-              <option value="upcoming">倒计时中</option>
-              <option value="rolling">常年滚动</option>
-              <option value="tbd">待公布</option>
-              <option value="closed">已截稿</option>
-            </select>
-          </div>
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
+            <div className="relative flex min-w-0 items-center">
+              <SlidersHorizontal className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-slate-400 dark:text-slate-500" />
+              <select
+                aria-label="按截稿状态筛选"
+                value={statusFilter}
+                onChange={(e) => onStatusFilterChange(e.target.value as 'all' | ResolvedDeadlineStatus)}
+                style={{
+                  appearance: 'none',
+                  WebkitAppearance: 'none',
+                  MozAppearance: 'none',
+                  backgroundImage: 'none',
+                }}
+                className="w-full appearance-none! bg-none whitespace-nowrap rounded-xl border border-slate-200/90 bg-white py-2 pr-7 pl-8 text-xs font-medium text-slate-700 transition-colors hover:border-slate-300 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 focus:outline-none sm:w-auto [&::picker-icon]:hidden dark:border-slate-800 dark:bg-slate-950/80 dark:text-slate-200 dark:hover:border-slate-700"
+              >
+                <option value="all">全部状态</option>
+                <option value="upcoming">倒计时中</option>
+                <option value="rolling">常年滚动</option>
+                <option value="tbd">待公布</option>
+                <option value="closed">已截稿</option>
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-2.5 h-3.5 w-3.5 text-slate-400 dark:text-slate-500" />
+            </div>
 
-          <div className="relative inline-flex min-w-0 flex-1 items-center sm:flex-initial">
-            <ArrowUpDown className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-slate-400 dark:text-slate-500" />
-            <select
-              aria-label="排序方式"
-              value={sortBy}
-              onChange={(e) => onSortByChange(e.target.value as SortOption)}
-              className="w-full appearance-none rounded-xl border border-slate-200/90 bg-white py-2 pr-7 pl-8 text-xs font-medium text-slate-700 transition-colors hover:border-slate-300 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 focus:outline-none sm:w-auto dark:border-slate-800 dark:bg-slate-950/80 dark:text-slate-200 dark:hover:border-slate-700"
-            >
-              <option value="deadline">截稿临近</option>
-              <option value="name">简称 A-Z</option>
-            </select>
+            <div className="relative flex min-w-0 items-center">
+              <ArrowUpDown className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-slate-400 dark:text-slate-500" />
+              <select
+                aria-label="排序方式"
+                value={sortBy}
+                onChange={(e) => onSortByChange(e.target.value as SortOption)}
+                style={{
+                  appearance: 'none',
+                  WebkitAppearance: 'none',
+                  MozAppearance: 'none',
+                  backgroundImage: 'none',
+                }}
+                className="w-full appearance-none! bg-none whitespace-nowrap rounded-xl border border-slate-200/90 bg-white py-2 pr-7 pl-8 text-xs font-medium text-slate-700 transition-colors hover:border-slate-300 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 focus:outline-none sm:w-auto [&::picker-icon]:hidden dark:border-slate-800 dark:bg-slate-950/80 dark:text-slate-200 dark:hover:border-slate-700"
+              >
+                <option value="deadline">截稿临近</option>
+                <option value="name">简称 A-Z</option>
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-2.5 h-3.5 w-3.5 text-slate-400 dark:text-slate-500" />
+            </div>
           </div>
         </div>
       </div>
