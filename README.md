@@ -121,6 +121,7 @@ npm run dev
 | `npm run dev` | 启动 Vite 本地开发热更新服务 |
 | `npm run sync:data` | 从 `ccfddl/ccf-deadlines` 拉取并幂等同步 47 个 CCF-A 会议最新截稿日期 |
 | `npm run validate:data` | 校验 `src/data/venues.json` 字段完整性、HTTPS 链接与 10 大类覆盖 |
+| `npm run check:links` | 并发巡检全部 79 条刊会的官方主页、投稿系统与作者指南外链存活性 |
 | `npm run typecheck` | 执行 TypeScript 严格模式类型检查（`tsc --noEmit`） |
 | `npm run build` | 先执行严格类型检查，再构建生产静态产物至 `dist/` |
 | `npm run preview` | 本地预览 `dist/` 生产构建结果 |
@@ -141,6 +142,7 @@ npm run dev
 ├── docs/
 │   └── images/                 # README 定制头图与多场景高清界面预览图
 ├── scripts/
+│   ├── check-links.mjs         # 外链存活并发巡检脚本（区分正常、反爬保护与死链）
 │   ├── sync-deadlines.mjs      # 从 ccfddl/ccf-deadlines 幂等同步最新截稿日期脚本
 │   └── validate-data.mjs       # venues.json 结构完整性与 10 大领域覆盖校验脚本
 ├── src/

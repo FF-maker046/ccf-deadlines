@@ -174,6 +174,22 @@ function parseDeadlineValue(raw, tzOffset) {
   return { iso, date };
 }
 
+const NON_MAIN_TRACK_PATTERN =
+  /\b(industry|workshops?|posters?|demos?|demonstrations?|tutorials?|doctoral|artifacts?|shadow\s+pc|student\s+research|journal[\s-]first|vision\s+track|position\s+papers?|short\s+papers?|seip|nier|src\s+track|tool\s+track|tool\s+demo|datasets?\s+and\s+benchmarks?)\b/i;
+
+function isNonMainTrack(comment) {
+  if (!comment || typeof comment !== 'string') return false;
+  return NON_MAIN_TRACK_PATTERN.test(comment);
+}
+
+function selectPreferredTimelineItems(timeline) {
+  const validItems = (Array.isArray(timeline) ? timeline : []).filter(
+    (item) => item && typeof item === 'object',
+  );
+  const mainItems = validItems.filter((item) => !isNonMainTrack(item.comment));
+  return mainItems.length > 0 ? mainItems : validItems;
+}
+
 function isNonEmptyText(val) {
   if (val == null) return false;
   const s = String(val).trim();
@@ -201,24 +217,36 @@ function countStatuses(venues, now) {
 }
 
 async function fetchUpstreamConferences() {
-  let response;
-  try {
-    response = await fetch(SOURCE_URL, {
-      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-      headers: {
-        'User-Agent': 'ccf-deadlines-sync/1.0',
-        Accept: 'text/yaml, text/plain, */*',
-      },
-    });
-  } catch (err) {
-    throw new Error(`拉取上游数据失败 (${SOURCE_URL}): ${err?.message ?? err}`);
+  let lastError = null;
+  let text = null;
+
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    try {
+      const response = await fetch(SOURCE_URL, {
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+        headers: {
+          'User-Agent': 'ccf-deadlines-sync/1.0',
+          Accept: 'text/yaml, text/plain, */*',
+        },
+      });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status} ${response.statusText}`);
+      }
+      text = await response.text();
+      break;
+    } catch (err) {
+      lastError = err;
+      if (attempt < 2) {
+        console.warn(`⚠️ 第 ${attempt} 次拉取超时或失败（${err?.message ?? err}），2 秒后重试...`);
+        await new Promise((resolve) => setTimeout(resolve, 2000));
+      }
+    }
   }
 
-  if (!response.ok) {
-    throw new Error(`上游数据返回异常 HTTP ${response.status} ${response.statusText} (${SOURCE_URL})`);
+  if (text == null) {
+    throw new Error(`拉取上游数据失败 (${SOURCE_URL}): ${lastError?.message ?? lastError}`);
   }
 
-  const text = await response.text();
   const parsed = yaml.load(text);
   if (!Array.isArray(parsed) || parsed.length === 0) {
     throw new Error('上游 allconf.yml 解析结果不是非空数组');
@@ -266,9 +294,8 @@ function syncSingleConference(venue, entry, now) {
 
   for (const conf of confs) {
     const tz = parseTimezone(conf.timezone);
-    const timeline = Array.isArray(conf.timeline) ? conf.timeline : [];
+    const timeline = selectPreferredTimelineItems(conf.timeline);
     for (const item of timeline) {
-      if (!item || typeof item !== 'object') continue;
       const paper = parseDeadlineValue(item.deadline, tz.offset);
       if (!paper) continue;
       if (paper.date.getTime() > nowMs) {
@@ -309,9 +336,9 @@ function syncSingleConference(venue, entry, now) {
   }
 
   // 2. 无未来正式轮次，检查最新一届是否包含 TBD
-  const latestTimeline = Array.isArray(latestConf.timeline) ? latestConf.timeline : [];
+  const latestTimeline = selectPreferredTimelineItems(latestConf.timeline);
   const hasTbd = latestTimeline.some(
-    (item) => item && typeof item.deadline === 'string' && item.deadline.trim().toUpperCase() === 'TBD',
+    (item) => typeof item.deadline === 'string' && item.deadline.trim().toUpperCase() === 'TBD',
   );
 
   if (hasTbd) {
@@ -333,15 +360,14 @@ function syncSingleConference(venue, entry, now) {
     return updated;
   }
 
-  // 3. 取最新一届（或向前查找最近一届）的最后一个有效截稿轮次
+  // 3. 取最新一届（或向前查找最近一届）的最后一个有效截稿轮次（优先主会轨道）
   let lastRound = null;
   for (let i = confs.length - 1; i >= 0; i -= 1) {
     const conf = confs[i];
     const tz = parseTimezone(conf.timezone);
-    const timeline = Array.isArray(conf.timeline) ? conf.timeline : [];
+    const timeline = selectPreferredTimelineItems(conf.timeline);
     for (let j = timeline.length - 1; j >= 0; j -= 1) {
       const item = timeline[j];
-      if (!item || typeof item !== 'object') continue;
       const paper = parseDeadlineValue(item.deadline, tz.offset);
       if (paper) {
         const abstract = parseDeadlineValue(item.abstract_deadline, tz.offset);

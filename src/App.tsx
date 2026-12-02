@@ -3,7 +3,7 @@ import { RotateCcw, SearchX } from 'lucide-react';
 import FilterBar, { type SortOption } from './components/FilterBar';
 import Footer from './components/Footer';
 import Header from './components/Header';
-import StatsBar, { type VenueStats } from './components/StatsBar';
+import StatsBar, { type UrgencyFilter, type VenueStats } from './components/StatsBar';
 import SubmissionModal from './components/SubmissionModal';
 import VenueCard from './components/VenueCard';
 import { CATEGORY_MAP, CCF_CATEGORIES } from './data/categories';
@@ -69,6 +69,7 @@ export default function App() {
   const [venueType, setVenueType] = useState<'all' | VenueType>('all');
   const [category, setCategory] = useState<'all' | CcfCategory>('all');
   const [statusFilter, setStatusFilter] = useState<'all' | ResolvedDeadlineStatus>('all');
+  const [urgencyFilter, setUrgencyFilter] = useState<UrgencyFilter>('all');
   const [onlyFavorites, setOnlyFavorites] = useState<boolean>(false);
   const [sortBy, setSortBy] = useState<SortOption>('deadline');
   const [selectedVenueId, setSelectedVenueId] = useState<string | null>(null);
@@ -155,10 +156,17 @@ export default function App() {
       if (onlyFavorites && !favoriteSet.has(venue.id)) return false;
       if (venueType !== 'all' && venue.type !== venueType) return false;
       if (statusFilter !== 'all' && resolved.status !== statusFilter) return false;
+      if (urgencyFilter === 'urgent7') {
+        if (resolved.status !== 'upcoming' || !resolved.targetDate) return false;
+        if (getCountdownParts(resolved.targetDate, now).days >= 7) return false;
+      } else if (urgencyFilter === 'soon30') {
+        if (resolved.status !== 'upcoming' || !resolved.targetDate) return false;
+        if (getCountdownParts(resolved.targetDate, now).days >= 30) return false;
+      }
       if (!matchesSearchQuery(venue, normalizedQuery)) return false;
       return true;
     });
-  }, [resolvedList, query, onlyFavorites, favoriteSet, venueType, statusFilter]);
+  }, [resolvedList, query, onlyFavorites, favoriteSet, venueType, statusFilter, urgencyFilter, now]);
 
   const categoryCounts = useMemo<Record<CcfCategory, number>>(() => {
     const counts = Object.fromEntries(
@@ -216,6 +224,7 @@ export default function App() {
       venueType !== 'all' ||
       category !== 'all' ||
       statusFilter !== 'all' ||
+      urgencyFilter !== 'all' ||
       onlyFavorites,
   );
 
@@ -227,11 +236,41 @@ export default function App() {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   }, []);
 
+  const handleStatusFilterChange = useCallback((nextStatus: 'all' | ResolvedDeadlineStatus) => {
+    setStatusFilter(nextStatus);
+    setUrgencyFilter('all');
+  }, []);
+
+  const handleSelectAllStats = useCallback(() => {
+    setStatusFilter('all');
+    setUrgencyFilter('all');
+  }, []);
+
+  const handleSelectUrgent7Stats = useCallback(() => {
+    setStatusFilter('upcoming');
+    setUrgencyFilter('urgent7');
+  }, []);
+
+  const handleSelectSoon30Stats = useCallback(() => {
+    setStatusFilter('upcoming');
+    setUrgencyFilter('soon30');
+  }, []);
+
+  const handleSelectRollingStats = useCallback(() => {
+    setStatusFilter('rolling');
+    setUrgencyFilter('all');
+  }, []);
+
+  const handleClearUrgencyFilter = useCallback(() => {
+    setUrgencyFilter('all');
+  }, []);
+
   const handleResetFilters = useCallback(() => {
     setQuery('');
     setVenueType('all');
     setCategory('all');
     setStatusFilter('all');
+    setUrgencyFilter('all');
     setOnlyFavorites(false);
   }, []);
 
@@ -260,7 +299,11 @@ export default function App() {
         <StatsBar
           stats={stats}
           activeStatus={statusFilter}
-          onSelectStatus={setStatusFilter}
+          urgencyFilter={urgencyFilter}
+          onSelectAll={handleSelectAllStats}
+          onSelectUrgent7={handleSelectUrgent7Stats}
+          onSelectSoon30={handleSelectSoon30Stats}
+          onSelectRolling={handleSelectRollingStats}
         />
 
         <FilterBar
@@ -271,7 +314,9 @@ export default function App() {
           category={category}
           onCategoryChange={setCategory}
           statusFilter={statusFilter}
-          onStatusFilterChange={setStatusFilter}
+          onStatusFilterChange={handleStatusFilterChange}
+          urgencyFilter={urgencyFilter}
+          onClearUrgencyFilter={handleClearUrgencyFilter}
           sortBy={sortBy}
           onSortByChange={setSortBy}
           categoryCounts={categoryCounts}

@@ -1,6 +1,8 @@
 import { CalendarClock, Flame, Layers, RefreshCw } from 'lucide-react';
 import type { ResolvedDeadlineStatus } from '../utils/deadline';
 
+export type UrgencyFilter = 'all' | 'urgent7' | 'soon30';
+
 export interface VenueStats {
   total: number;
   conferences: number;
@@ -14,17 +16,35 @@ export interface VenueStats {
 interface StatsBarProps {
   stats: VenueStats;
   activeStatus: 'all' | ResolvedDeadlineStatus;
-  onSelectStatus: (status: 'all' | ResolvedDeadlineStatus) => void;
+  urgencyFilter: UrgencyFilter;
+  onSelectAll: () => void;
+  onSelectUrgent7: () => void;
+  onSelectSoon30: () => void;
+  onSelectRolling: () => void;
 }
 
-export default function StatsBar({ stats, activeStatus, onSelectStatus }: StatsBarProps) {
+export default function StatsBar({
+  stats,
+  activeStatus,
+  urgencyFilter,
+  onSelectAll,
+  onSelectUrgent7,
+  onSelectSoon30,
+  onSelectRolling,
+}: StatsBarProps) {
+  const isAllActive = activeStatus === 'all' && urgencyFilter === 'all';
+  const isUrgent7Active = urgencyFilter === 'urgent7';
+  const isSoon30Active = urgencyFilter === 'soon30';
+  const isRollingActive = activeStatus === 'rolling' && urgencyFilter === 'all';
+
   return (
     <section aria-label="关键统计概览" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
       <button
         type="button"
-        onClick={() => onSelectStatus('all')}
+        onClick={onSelectAll}
+        aria-pressed={isAllActive}
         className={`group flex flex-col justify-between rounded-2xl border p-3.5 text-left transition-all sm:p-4 ${
-          activeStatus === 'all'
+          isAllActive
             ? 'border-slate-900/20 bg-white shadow-sm ring-2 ring-slate-900/10 dark:border-sky-500/40 dark:bg-slate-900 dark:ring-sky-500/20'
             : 'border-slate-200/90 bg-white hover:border-slate-300 hover:shadow-xs dark:border-slate-800 dark:bg-slate-900/90 dark:hover:border-slate-700'
         }`}
@@ -47,9 +67,10 @@ export default function StatsBar({ stats, activeStatus, onSelectStatus }: StatsB
 
       <button
         type="button"
-        onClick={() => onSelectStatus('upcoming')}
+        onClick={onSelectUrgent7}
+        aria-pressed={isUrgent7Active}
         className={`group flex flex-col justify-between rounded-2xl border p-3.5 text-left transition-all sm:p-4 ${
-          activeStatus === 'upcoming'
+          isUrgent7Active
             ? 'border-rose-300 bg-rose-50/40 shadow-sm ring-2 ring-rose-500/15 dark:border-rose-800/80 dark:bg-rose-950/25 dark:ring-rose-500/20'
             : 'border-rose-200/70 bg-white hover:border-rose-300 hover:shadow-xs dark:border-rose-900/50 dark:bg-slate-900/90 dark:hover:border-rose-800/80'
         }`}
@@ -64,15 +85,16 @@ export default function StatsBar({ stats, activeStatus, onSelectStatus }: StatsB
           <div className="text-2xl font-bold tracking-tight text-rose-600 tabular-nums sm:text-3xl dark:text-rose-400">
             {stats.urgent7Days}
           </div>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">点击查看全部倒计时中</p>
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">点击仅看 7 天内截稿</p>
         </div>
       </button>
 
       <button
         type="button"
-        onClick={() => onSelectStatus('upcoming')}
+        onClick={onSelectSoon30}
+        aria-pressed={isSoon30Active}
         className={`group flex flex-col justify-between rounded-2xl border p-3.5 text-left transition-all sm:p-4 ${
-          activeStatus === 'upcoming'
+          isSoon30Active
             ? 'border-amber-300 bg-amber-50/40 shadow-sm ring-2 ring-amber-500/15 dark:border-amber-800/80 dark:bg-amber-950/25 dark:ring-amber-500/20'
             : 'border-amber-200/70 bg-white hover:border-amber-300 hover:shadow-xs dark:border-amber-900/50 dark:bg-slate-900/90 dark:hover:border-amber-800/80'
         }`}
@@ -87,15 +109,16 @@ export default function StatsBar({ stats, activeStatus, onSelectStatus }: StatsB
           <div className="text-2xl font-bold tracking-tight text-amber-600 tabular-nums sm:text-3xl dark:text-amber-400">
             {stats.soon30Days}
           </div>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">冲刺窗口 · 建议提前核对模板</p>
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">点击仅看 30 天内截稿</p>
         </div>
       </button>
 
       <button
         type="button"
-        onClick={() => onSelectStatus('rolling')}
+        onClick={onSelectRolling}
+        aria-pressed={isRollingActive}
         className={`group flex flex-col justify-between rounded-2xl border p-3.5 text-left transition-all sm:p-4 ${
-          activeStatus === 'rolling'
+          isRollingActive
             ? 'border-emerald-300 bg-emerald-50/40 shadow-sm ring-2 ring-emerald-500/15 dark:border-emerald-800/80 dark:bg-emerald-950/25 dark:ring-emerald-500/20'
             : 'border-emerald-200/70 bg-white hover:border-emerald-300 hover:shadow-xs dark:border-emerald-900/50 dark:bg-slate-900/90 dark:hover:border-emerald-800/80'
         }`}

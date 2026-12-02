@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "validate:data": "node scripts/validate-data.mjs",
-    "sync:data": "node scripts/sync-deadlines.mjs"
+    "sync:data": "node scripts/sync-deadlines.mjs",
+    "check:links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

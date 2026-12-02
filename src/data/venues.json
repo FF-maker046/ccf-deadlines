@@ -71,7 +71,7 @@
     "cycleNote": "全年滚动投稿与录用，钻石开放获取（免版面费与阅读费），按卷持续在线发布",
     "submission": {
       "portalName": "JMLR Submission Portal",
-      "portalUrl": "https://portal.jmlr.org/",
+      "portalUrl": "https://jmlr.org/manudb/",
       "guidelinesUrl": "https://www.jmlr.org/author-info.html",
       "reviewModel": "单盲评审（Single-Blind，由 Action Editor 负责组织审稿）",
       "template": "JMLR 官方 LaTeX 模板（jmlr2e.sty）",
@@ -216,7 +216,7 @@
     },
     "venueDate": "October 5-7, 2027",
     "location": "Hong Kong, China",
-    "typicalMonth": "待官方公布"
+    "typicalMonth": "奇数年通常 3 月初截稿"
   },
   {
     "id": "acl",
@@ -228,7 +228,7 @@
     "ccfRank": "A",
     "publisher": "Association for Computational Linguistics (ACL)",
     "homepage": "https://www.aclweb.org/",
-    "edition": "ACL 2027 (via ARR)",
+    "edition": "2027 · ARR",
     "deadlineMode": "periodic",
     "periodicRule": {
       "kind": "quarterly",
@@ -439,13 +439,13 @@
     "category": "SC",
     "ccfRank": "A",
     "publisher": "IEEE",
-    "homepage": "https://ieee-ceda.org/publication/tcad",
+    "homepage": "https://ieee-ceda.org/publications/tcad",
     "deadlineMode": "rolling",
     "cycleNote": "全年滚动收稿，随时在线投稿",
     "submission": {
       "portalName": "IEEE ScholarOne (TCAD)",
       "portalUrl": "https://mc.manuscriptcentral.com/tcad",
-      "guidelinesUrl": "https://ieee-ceda.org/publication/tcad/author-guidelines",
+      "guidelinesUrl": "https://ieee-ceda.org/publications/tcad/tcad-paper-submissions",
       "reviewModel": "单盲审稿（Single-Blind）",
       "template": "IEEEtran (Journal 双栏)",
       "pageLimit": "初稿建议不超过 14 页（双栏），超页将产生额外费用",
@@ -534,10 +534,10 @@
     "homepage": "https://iscaconf.org/",
     "edition": "2027",
     "deadlineMode": "confirmed",
-    "abstractDeadline": "2026-12-06T23:59:59-12:00",
-    "paperDeadline": "2026-12-13T23:59:59-12:00",
+    "abstractDeadline": "2026-11-09T23:59:59-12:00",
+    "paperDeadline": "2026-11-16T23:59:59-12:00",
     "deadlineTzLabel": "AoE",
-    "cycleNote": "Industry Track; rebuttal period: February 15-26, 2027 · 同步自 ccfddl",
+    "cycleNote": "2027 届已截稿 · 同步自 ccfddl",
     "venueDate": "June 5-9, 2027",
     "location": "Atlanta, Georgia, USA",
     "submission": {
@@ -601,7 +601,7 @@
     "category": "SC",
     "ccfRank": "A",
     "publisher": "IEEE",
-    "homepage": "https://hpca-conf.org/",
+    "homepage": "https://conf.researchr.org/home/hpca-2027",
     "edition": "2027",
     "deadlineMode": "confirmed",
     "abstractDeadline": "2026-07-24T23:59:59-12:00",
@@ -612,8 +612,8 @@
     "location": "Salt Lake City, Utah",
     "submission": {
       "portalName": "HotCRP (HPCA)",
-      "portalUrl": "https://hpca-conf.org/",
-      "guidelinesUrl": "https://hpca-conf.org/",
+      "portalUrl": "https://conf.researchr.org/track/hpca-2027/hpca-2027-main-conference",
+      "guidelinesUrl": "https://conf.researchr.org/track/hpca-2027/hpca-2027-main-conference",
       "reviewModel": "双盲审稿（Double-Blind，含 Rebuttal）",
       "template": "IEEEtran (Conference 双栏)",
       "pageLimit": "正文不超过 11 页（不含参考文献）",
@@ -738,7 +738,7 @@
     "cycleNote": "常年滚动投稿",
     "submission": {
       "portalName": "IEEE Author Portal",
-      "portalUrl": "https://authorportal.ieee.org/",
+      "portalUrl": "https://ieee.atyponrex.com/journal/tmc-cs",
       "guidelinesUrl": "https://www.computer.org/publications/author-resources/peer-review/journals",
       "reviewModel": "单盲评审（Single-Blind）",
       "template": "IEEEtran LaTeX / Word（Computer Society 双栏）",
@@ -767,7 +767,7 @@
     "cycleNote": "常年滚动投稿",
     "submission": {
       "portalName": "IEEE Author Portal",
-      "portalUrl": "https://authorportal.ieee.org/",
+      "portalUrl": "https://ieee.atyponrex.com/journal/TNET",
       "guidelinesUrl": "https://journals.ieeeauthorcenter.ieee.org/",
       "reviewModel": "单盲评审（Single-Blind）",
       "template": "IEEEtran LaTeX（双栏）",
@@ -1029,7 +1029,7 @@
     "location": "MONTREAL, CANADA",
     "submission": {
       "portalName": "HotCRP (IEEE S&P)",
-      "portalUrl": "https://sp2027.hotcrp.com/",
+      "portalUrl": "https://sp2027.ieee-security.org/",
       "guidelinesUrl": "https://www.ieee-security.org/TC/SP2027/cfpapers.html",
       "reviewModel": "双盲评审（Double-Blind）",
       "template": "IEEE Computer Society 会议双栏模板（IEEEtran conference）",
@@ -1063,7 +1063,7 @@
     "location": "Denver, CO, USA",
     "submission": {
       "portalName": "HotCRP (USENIX Security)",
-      "portalUrl": "https://sec27winter.usenix.hotcrp.com/",
+      "portalUrl": "https://sec27cycle2.usenix.hotcrp.com/",
       "guidelinesUrl": "https://www.usenix.org/conferences/author-resources/paper-templates",
       "reviewModel": "双盲评审（Double-Blind）",
       "template": "USENIX 官方 LaTeX 双栏模板（usenix.sty）",
@@ -1642,7 +1642,7 @@
     "ccfRank": "A",
     "publisher": "ACM",
     "homepage": "https://sigmod.org/",
-    "edition": "SIGMOD / PACMMOD 2027",
+    "edition": "2027 · PACMMOD",
     "deadlineMode": "periodic",
     "deadlineTzLabel": "AoE",
     "periodicRule": {
@@ -1734,7 +1734,7 @@
     "submission": {
       "portalName": "EasyChair",
       "portalUrl": "https://easychair.org/",
-      "guidelinesUrl": "https://sigir.org/general-information/sigir-conferences/",
+      "guidelinesUrl": "https://sigir.org/conferences/",
       "reviewModel": "双盲评审（Double-Blind）+ Rebuttal 阶段",
       "template": "ACM acmart LaTeX 双栏匿名模板（sigconf, anonymous, review）",
       "pageLimit": "Full Paper 正文最多 9 页，参考文献不计入；Short Paper 正文最多 4 页",
@@ -1791,13 +1791,13 @@
     "category": "CT",
     "ccfRank": "A",
     "publisher": "IEEE",
-    "homepage": "https://www.itsoc.org/publications/transactions",
+    "homepage": "https://www.itsoc.org/it-trans",
     "deadlineMode": "rolling",
     "cycleNote": "常年随时投稿，录用后先以 Early Access 在线发表",
     "submission": {
       "portalName": "IEEE Author Portal",
       "portalUrl": "https://ieee.atyponrex.com/journal/t-it",
-      "guidelinesUrl": "https://www.itsoc.org/publications/transactions/information-authors",
+      "guidelinesUrl": "https://www.itsoc.org/it-trans/author-info",
       "reviewModel": "单盲评审（Single-blind）",
       "template": "IEEEtran LaTeX 模板（初审建议单栏双倍行距）",
       "pageLimit": "常规论文建议双栏 13 页内（初审单栏不超过 30 页），超页可能收取超页费",
@@ -2052,7 +2052,7 @@
     "submission": {
       "portalName": "IEEE Author Portal",
       "portalUrl": "https://ieee.atyponrex.com/journal/tip-ieee",
-      "guidelinesUrl": "https://signalprocessingsociety.org/publications-resources/ieee-transactions-image-processing/information-authors",
+      "guidelinesUrl": "https://signalprocessingsociety.org/publications-resources/information-authors",
       "reviewModel": "单盲评审（Single-blind）",
       "template": "IEEEtran (IEEE Transactions 双栏 LaTeX/Word 模板)",
       "pageLimit": "初投双栏上限 13 页（含图表与参考文献；10 页内免超页费，终稿上限 16 页）",
@@ -2117,7 +2117,7 @@
     "location": "Anaheim, California",
     "submission": {
       "portalName": "SIGGRAPH Submission Portal (Linklings)",
-      "portalUrl": "https://submissions.siggraph.org/",
+      "portalUrl": "https://s2027.siggraph.org/",
       "guidelinesUrl": "https://www.siggraph.org/submit/",
       "reviewModel": "双盲评审（含 Rebuttal 阶段，分 Journal Track 与 Conference Track）",
       "template": "ACM acmart (acmtog 双栏匿名评审模板)",
@@ -2304,7 +2304,7 @@
     "category": "HI",
     "ccfRank": "A",
     "publisher": "ACM",
-    "homepage": "https://sigchi.org/conferences/chi/",
+    "homepage": "https://chi2027.acm.org/",
     "edition": "2027",
     "deadlineMode": "confirmed",
     "paperDeadline": "2026-09-10T23:59:59-12:00",
@@ -2316,7 +2316,7 @@
     "submission": {
       "portalName": "Precision Conference (PCS 2.0)",
       "portalUrl": "https://new.precisionconference.com/",
-      "guidelinesUrl": "https://sigchi.org/conferences/chi/",
+      "guidelinesUrl": "https://sigchi.org/",
       "reviewModel": "双盲评审 + Rebuttal / R&R 机制",
       "template": "ACM TAPS 单栏评审稿模板（终稿转双栏）",
       "pageLimit": "无固定页数上限，按贡献体量匹配篇幅（通常约 7,000–12,000 词，不含参考文献）",
@@ -2452,7 +2452,7 @@
     "cycleNote": "全年滚动接收自由综述白皮书（White Paper）及特刊邀稿",
     "submission": {
       "portalName": "IEEE Author Portal (Proceedings of the IEEE)",
-      "portalUrl": "https://rt.ieee.org/",
+      "portalUrl": "https://mc.manuscriptcentral.com/proc-ieee",
       "guidelinesUrl": "https://ieeeauthorcenter.ieee.org/",
       "reviewModel": "单盲评审（白皮书预审 + 同行评审）",
       "template": "IEEEtran 双栏 LaTeX / Word 模板",

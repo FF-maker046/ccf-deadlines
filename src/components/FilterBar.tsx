@@ -2,6 +2,7 @@ import { ArrowUpDown, ChevronDown, RotateCcw, Search, SlidersHorizontal, X } fro
 import { CCF_CATEGORIES } from '../data/categories';
 import type { CcfCategory, VenueType } from '../types/venue';
 import type { ResolvedDeadlineStatus } from '../utils/deadline';
+import type { UrgencyFilter } from './StatsBar';
 
 export type SortOption = 'deadline' | 'name';
 
@@ -14,6 +15,8 @@ interface FilterBarProps {
   onCategoryChange: (value: 'all' | CcfCategory) => void;
   statusFilter: 'all' | ResolvedDeadlineStatus;
   onStatusFilterChange: (value: 'all' | ResolvedDeadlineStatus) => void;
+  urgencyFilter: UrgencyFilter;
+  onClearUrgencyFilter: () => void;
   sortBy: SortOption;
   onSortByChange: (value: SortOption) => void;
   categoryCounts: Record<CcfCategory, number>;
@@ -38,6 +41,8 @@ export default function FilterBar({
   onCategoryChange,
   statusFilter,
   onStatusFilterChange,
+  urgencyFilter,
+  onClearUrgencyFilter,
   sortBy,
   onSortByChange,
   categoryCounts,
@@ -207,12 +212,30 @@ export default function FilterBar({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-slate-800/80 dark:text-slate-400">
-        <div>
-          共筛选出{' '}
-          <strong className="font-semibold text-slate-900 tabular-nums dark:text-slate-100">
-            {filteredCount}
-          </strong>{' '}
-          条记录
+        <div className="flex flex-wrap items-center gap-2">
+          <div>
+            共筛选出{' '}
+            <strong className="font-semibold text-slate-900 tabular-nums dark:text-slate-100">
+              {filteredCount}
+            </strong>{' '}
+            条记录
+          </div>
+
+          {urgencyFilter !== 'all' && (
+            <button
+              type="button"
+              onClick={onClearUrgencyFilter}
+              aria-label={urgencyFilter === 'urgent7' ? '移除仅看 7 天内截稿筛选' : '移除仅看 30 天内截稿筛选'}
+              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition-colors ${
+                urgencyFilter === 'urgent7'
+                  ? 'border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 dark:border-rose-800/80 dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-950'
+                  : 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100 dark:border-amber-800/80 dark:bg-amber-950/60 dark:text-amber-300 dark:hover:bg-amber-950'
+              }`}
+            >
+              <span>{urgencyFilter === 'urgent7' ? '仅看 7 天内截稿' : '仅看 30 天内截稿'}</span>
+              <X className="h-3 w-3" />
+            </button>
+          )}
         </div>
 
         {hasActiveFilters && (

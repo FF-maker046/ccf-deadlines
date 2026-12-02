@@ -61,6 +61,8 @@ jobs:
     needs: sync
     if: needs.sync.outputs.changed == 'true'
     uses: ./.github/workflows/deploy.yml
+    with:
+      ref: main
     permissions:
       contents: read
       pages: write
