@@ -673,9 +673,9 @@
     "publisher": "USENIX",
     "homepage": "https://www.usenix.org/conferences/byname/131",
     "edition": "2028",
-    "deadlineMode": "tbd",
+    "deadlineMode": "confirmed",
     "typicalMonth": "往年通常 9 月中下旬截稿",
-    "cycleNote": "2028 届截稿待公布 · 同步自 ccfddl",
+    "cycleNote": "Spring deadline; USENIX preliminary CFP · 同步自 ccfddl",
     "venueDate": "February 28-March 1, 2028",
     "location": "Seattle, WA, USA",
     "submission": {
@@ -693,7 +693,9 @@
         "收到录用通知后配合 Shepherd 完善终稿并可选参与 Artifact Evaluation"
       ],
       "notes": "USENIX 对匿名化、字体与页边距格式检查极为严格，提交前务必清除 PDF 元数据中的作者信息；存储系统类论文需重点验证崩溃一致性、长尾延迟及真实工作负载表现。"
-    }
+    },
+    "paperDeadline": "2027-03-16T23:59:59-12:00",
+    "deadlineTzLabel": "AoE"
   },
   {
     "id": "jsac",
