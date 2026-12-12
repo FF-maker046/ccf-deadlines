@@ -1093,11 +1093,11 @@
     "homepage": "https://www.sigsac.org/ccs.html",
     "edition": "2027",
     "deadlineMode": "confirmed",
-    "paperDeadline": "2026-12-11T23:59:59-12:00",
+    "paperDeadline": "2027-01-15T23:59:59-12:00",
     "deadlineTzLabel": "AoE",
-    "cycleNote": "2nd round Deadline · 同步自 ccfddl",
-    "venueDate": "July 12-16, 2027",
-    "location": "Macau, China",
+    "cycleNote": "Cycle 1 · 同步自 ccfddl",
+    "venueDate": "October 11-15, 2027",
+    "location": "Atlanta, USA",
     "submission": {
       "portalName": "HotCRP (ACM CCS)",
       "portalUrl": "https://ccs2027a.hotcrp.com/",
@@ -1113,7 +1113,8 @@
         "在 Rebuttal 窗口针对评审意见逐条回复，录用后按 ACM 规范提交终稿"
       ],
       "notes": "ACM CCS 设有多个专业 Track（如系统安全、密码学、AI 安全等），选错 Track 易造成审稿匹配偏差；同时必须严守摘要截稿时间，逾期无法补交全文。"
-    }
+    },
+    "abstractDeadline": "2027-01-11T23:59:59-12:00"
   },
   {
     "id": "crypto",
