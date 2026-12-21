@@ -1351,13 +1351,13 @@
     "ccfRank": "A",
     "publisher": "IEEE / ACM",
     "homepage": "https://conf.researchr.org/series/ase",
-    "edition": "2026",
+    "edition": "2027",
     "deadlineMode": "confirmed",
-    "paperDeadline": "2026-03-26T23:59:59-12:00",
+    "paperDeadline": "2027-03-10T23:59:59-12:00",
     "deadlineTzLabel": "AoE",
-    "cycleNote": "2026 届已截稿 · 同步自 ccfddl",
-    "venueDate": "October 13-15, 2026",
-    "location": "Munich, Germany",
+    "cycleNote": "Early rejection May 19. Initial notification June 10. Major revision due July 8 with final notification July 27. · 同步自 ccfddl",
+    "venueDate": "October 24-28, 2027",
+    "location": "El Paso, Texas, USA",
     "submission": {
       "portalName": "HotCRP（ASE Research Track）",
       "portalUrl": "https://conf.researchr.org/series/ase",
@@ -1373,7 +1373,8 @@
         "在 Rebuttal 窗口针对关键实验与创新性质疑提交精炼回复，录用后按期提交终稿。"
       ],
       "notes": "ASE 模板随 IEEE/ACM 轮值承办年份存在变动，投稿前务必核实当届 CFP 要求；大模型或自动化工具类工作须清晰披露消融实验、提示词及复现成本。"
-    }
+    },
+    "abstractDeadline": "2027-03-04T23:59:59-12:00"
   },
   {
     "id": "pldi",
