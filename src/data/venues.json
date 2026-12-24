@@ -196,8 +196,8 @@
     "publisher": "IEEE / Computer Vision Foundation (CVF)",
     "homepage": "https://iccv.thecvf.com/",
     "edition": "2027",
-    "deadlineMode": "tbd",
-    "cycleNote": "2027 届截稿待公布 · 同步自 ccfddl",
+    "deadlineMode": "confirmed",
+    "cycleNote": "2027 届 · 同步自 ccfddl",
     "submission": {
       "portalName": "OpenReview",
       "portalUrl": "https://openreview.net/",
@@ -216,7 +216,10 @@
     },
     "venueDate": "October 5-7, 2027",
     "location": "Hong Kong, China",
-    "typicalMonth": "奇数年通常 3 月初截稿"
+    "typicalMonth": "奇数年通常 3 月初截稿",
+    "paperDeadline": "2027-03-11T23:59:59-12:00",
+    "deadlineTzLabel": "AoE",
+    "abstractDeadline": "2027-03-04T23:59:59-12:00"
   },
   {
     "id": "acl",
