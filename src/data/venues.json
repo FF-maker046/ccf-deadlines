@@ -1697,10 +1697,10 @@
     "homepage": "https://kdd.org/",
     "edition": "2027",
     "deadlineMode": "confirmed",
-    "abstractDeadline": "2026-07-19T23:59:59-12:00",
-    "paperDeadline": "2026-07-26T23:59:59-12:00",
+    "abstractDeadline": "2027-01-18T23:59:59-12:00",
+    "paperDeadline": "2027-01-25T23:59:59-12:00",
     "deadlineTzLabel": "AoE",
-    "cycleNote": "2027 届已截稿 · 同步自 ccfddl",
+    "cycleNote": "2nd round of 2 total rounds · 同步自 ccfddl",
     "venueDate": "August 1-5, 2027",
     "location": "San Jose, California, USA",
     "submission": {
